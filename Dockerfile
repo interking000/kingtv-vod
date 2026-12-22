@@ -5,7 +5,7 @@
 # repository, which gets fixes only until the next stable branch, so move
 # to each new branch (May and December) and re-test conversion with the
 # graphics card. Pinned by digest: Dependabot proposes the updates.
-FROM alpine:3.24@sha256:3f4d6b32e26703c6082839234f43769d5046b3ac7c910033911d1e71d8cd630a
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 # ffmpeg: pause of live TV, recordings, MKV/AVI in the browser.
 # su-exec: see packaging/docker-entrypoint.sh (PUID/PGID).
