@@ -13,7 +13,7 @@ func upload(t *testing.T, e *env, method, path, body, lang string) (int, string)
 	t.Helper()
 	req, _ := http.NewRequest(method, e.srv.URL+path, strings.NewReader(body))
 	req.Header.Set("Authorization", "Bearer "+token)
-	req.Header.Set("X-KING•TV-Lang", lang)
+	req.Header.Set("X-KING-TV-Lang", lang)
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		t.Fatal(err)
@@ -90,7 +90,7 @@ func TestPlaylistFileRefusedEarly(t *testing.T) {
 		body := strings.NewReader(big)
 		req := httptest.NewRequest(c.method, c.path, body)
 		req.Header.Set("Authorization", "Bearer "+token)
-		req.Header.Set("X-KING•TV-Lang", "it")
+		req.Header.Set("X-KING-TV-Lang", "it")
 		rec := httptest.NewRecorder()
 		e.srv.Config.Handler.ServeHTTP(rec, req)
 		if rec.Code != c.code || !strings.Contains(rec.Body.String(), c.msg) || body.Len() != 0 {

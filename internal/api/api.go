@@ -210,11 +210,11 @@ func Handler(svc *service.Service, token string, log *slog.Logger) http.Handler 
 	return withLang(mux)
 }
 
-// withLang reads the language of a request: X-KING•TV-Lang (the choice
+// withLang reads the language of a request: X-KING-TV-Lang (the choice
 // made in the interface), else the browser's Accept-Language.
 func withLang(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		lang := service.PickLang(r.Header.Get("X-KING•TV-Lang"))
+		lang := service.PickLang(r.Header.Get("X-KING-TV-Lang"))
 		if lang == "" {
 			lang = service.PickLang(r.Header.Get("Accept-Language"))
 		}
