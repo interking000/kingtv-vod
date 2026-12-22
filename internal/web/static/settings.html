@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KING•TV · Impostazioni</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<script src="look.js"></script>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="vod.css">
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<div class="shell">
+  <aside id="side" class="side">
+    <a class="side-back focusable" href="/" data-icon="arrow-left">Menu</a>
+    <h1 data-i18n>Impostazioni</h1>
+    <nav id="sections"></nav>
+    <div id="problems-slot"></div>
+  </aside>
+  <section class="pane">
+    <header class="pane-head glass">
+      <button id="pane-back" class="pane-back focusable" aria-label="Indietro" data-i18n-attr="aria-label"></button>
+      <span id="pane-title"></span>
+    </header>
+    <main id="content" class="settings" aria-live="polite"></main>
+  </section>
+</div>
+<div id="status" class="status" hidden></div>
+<script src="i18n/languages.js"></script>
+<script src="i18n.js"></script>
+<script src="icons.js"></script>
+<script src="common.js"></script>
+<script src="screensaver.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

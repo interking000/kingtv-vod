@@ -1,0 +1,50 @@
+# KING•TV server as a systemd service. Install:
+#   useradd --system --home /var/lib/kingtv --shell /usr/sbin/nologin kingtv
+#   install -m 755 kingtv-server kingtv-update /usr/local/bin/
+#   install -d -o kingtv -g kingtv -m 700 /var/lib/kingtv
+#   cp kingtv.service /etc/systemd/system/ && systemctl enable --now kingtv
+#   usermod -aG render kingtv   (only with a graphics card in /dev/dri)
+# The admin token is in /var/lib/kingtv/admin.token. ffmpeg (and ffprobe)
+# from the distribution are needed for MKV/AVI in the browser, pause of
+# live TV and recordings.
+[Unit]
+Description=KING•TV server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kingtv
+Group=kingtv
+ExecStart=/usr/local/bin/kingtv-server -data /var/lib/kingtv -listen 0.0.0.0:8095
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/kingtv
+# ffmpeg reads the provider's streams and the assistant runs a downloaded
+# engine: if one of them is exploited, it gets no kernel knobs, raw or
+# packet sockets, namespaces or unusual system calls. Left out on purpose:
+# PrivateDevices and ProtectClock (both close /dev/dri, the graphics card),
+# MemoryDenyWriteExecute (Vulkan and llama.cpp generate code) and
+# SystemCallArchitectures (an armv7 build on a 64-bit kernel). The VPN runs
+# in user space: no TUN device, no namespaces.
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+# A refused call fails with an error instead of killing the service.
+SystemCallErrorNumber=EPERM
+# Local collections are read where the service can see them (/mnt, /srv,
+# /media...); with ProtectHome=yes folders under /home are hidden.
+
+[Install]
+WantedBy=multi-user.target

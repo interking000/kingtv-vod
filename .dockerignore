@@ -1,0 +1,5 @@
+# KING•TV: datos y secretos fuera de la imagen (el código sí entra en el build)
+.git
+.env
+kingtv-data
+media

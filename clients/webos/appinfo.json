@@ -1,0 +1,14 @@
+{
+  "id": "app.kingtv.client",
+  "version": "0.6.25",
+  "vendor": "KING•TV",
+  "type": "web",
+  "main": "index.html",
+  "title": "KING•TV",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "bgColor": "#0b0c10",
+  "resolution": "1920x1080",
+  "disableBackHistoryAPI": true,
+  "requiredACG": []
+}

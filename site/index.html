@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KING•TV — self-hosted media center for live TV, movies and series</title>
+<meta name="description" content="KING•TV is a free, self-hosted media center: live TV with a full TV guide, pause and recordings, movies and series from your playlists and folders. Apps for Android, Android TV, Fire TV and LG webOS.">
+<meta property="og:title" content="KING•TV">
+<meta property="og:description" content="Your live TV, your movies and your series in one self-hosted media center.">
+<meta property="og:image" content="https://kingtv.interking000.com/screenshots/home.jpg">
+<meta property="og:url" content="https://kingtv.interking000.com/">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="brand/kingtv-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="#" class="logo"><img src="brand/kingtv-wordmark-dark.svg" alt="KING•TV" width="150"></a>
+  <nav>
+    <a href="#features"><span data-l="en">Features</span><span data-l="it">Funzioni</span></a>
+    <a href="#screens"><span data-l="en">Screenshots</span><span data-l="it">Schermate</span></a>
+    <a href="#download">Download</a>
+    <a href="https://github.com/interking000/kingtv">GitHub</a>
+    <button type="button" id="lang" aria-label="Language / Lingua">IT</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1><span data-l="en">Your live TV, your movies and your series.<br><em>One media center, in your home.</em></span><span data-l="it">La tua TV, i tuoi film e le tue serie.<br><em>Un media center, a casa tua.</em></span></h1>
+  <p class="lead"><span data-l="en">Live channels with a full TV guide, pause and recordings like a set-top box, movies and series from your playlists and your own folders — on the TV, the phone and the browser. Free and open source.</span><span data-l="it">Canali con la guida completa, pausa e registrazioni come un decoder, film e serie dalle tue playlist e dalle tue cartelle: sulla TV, sul telefono e nel browser. Libero e open source.</span></p>
+  <div class="cta">
+    <a class="button primary" href="#download"><span data-l="en">Download</span><span data-l="it">Scarica</span> <span class="ver"></span></a>
+    <a class="button" href="https://github.com/interking000/kingtv"><span data-l="en">View on GitHub</span><span data-l="it">Vedi su GitHub</span></a>
+  </div>
+  <img class="shot hero-shot" src="screenshots/home.jpg" alt="KING•TV home" width="1600" height="900">
+</section>
+
+<section id="features">
+  <h2><span data-l="en">Everything in one place</span><span data-l="it">Tutto in un posto</span></h2>
+  <div class="grid">
+    <article><h3>📺 <span data-l="en">Live TV like a decoder</span><span data-l="it">Diretta come un decoder</span></h3><p><span data-l="en">Channel numbers, P+/P−, favourites, now and next, browse other channels without zapping.</span><span data-l="it">Numeri dei canali, P+/P−, preferiti, ora e a seguire, guardi gli altri canali senza cambiare.</span></p></article>
+    <article><h3>🗓️ <span data-l="en">TV guide</span><span data-l="it">Guida TV</span></h3><p><span data-l="en">A programme grid from XMLTV; record or replay straight from the guide.</span><span data-l="it">Griglia dei programmi da XMLTV; registri o riguardi direttamente dalla guida.</span></p></article>
+    <article><h3>⏸️ <span data-l="en">Pause, rewind, recordings</span><span data-l="it">Pausa, riavvolgimento, registrazioni</span></h3><p><span data-l="en">Pause live TV, start over, record what is on or by rule ("every match").</span><span data-l="it">Metti in pausa la diretta, riparti dall'inizio, registra il programma in onda o per regola ("ogni partita").</span></p></article>
+    <article><h3>🎬 <span data-l="en">Movies and series</span><span data-l="it">Film e serie</span></h3><p><span data-l="en">Posters, plots, continue watching, next episode, audio and subtitle languages.</span><span data-l="it">Locandine, trame, continua a guardare, episodio successivo, lingua dell'audio e sottotitoli.</span></p></article>
+    <article><h3>📲 <span data-l="en">Take it with you</span><span data-l="it">Portali con te</span></h3><p><span data-l="en">The Android app copies films, episodes and recordings to the phone, an SD card or a USB stick, to watch without a network.</span><span data-l="it">L'app Android copia film, episodi e registrazioni sul telefono, su una scheda SD o su una chiavetta USB, da guardare senza rete.</span></p></article>
+    <article><h3>📡 <span data-l="en">Your playlists</span><span data-l="it">Le tue playlist</span></h3><p><span data-l="en">Xtream Codes, M3U and Stalker portals; an M3U also from a file or a Google Drive or Dropbox link.</span><span data-l="it">Xtream Codes, M3U e portali Stalker; una M3U anche da un file o da un link di Google Drive o Dropbox.</span></p></article>
+    <article><h3>📁 <span data-l="en">Your folders too</span><span data-l="it">Anche le tue cartelle</span></h3><p><span data-l="en">Movie and series folders named like Jellyfin, Kodi or Plex libraries, with .nfo files and artwork.</span><span data-l="it">Cartelle di film e serie con i nomi di Jellyfin, Kodi o Plex, con file .nfo e locandine.</span></p></article>
+    <article><h3>✨ <span data-l="en">Optional assistant</span><span data-l="it">Assistente facoltativo</span></h3><p><span data-l="en">"Record tonight's film on Rai 1", "what shall I watch tonight?": a model at home, online with your key, or your own server.</span><span data-l="it">"Registra il film di stasera su Rai 1", "cosa guardo stasera?": un modello in casa, online con la tua chiave o un tuo server.</span></p></article>
+    <article><h3>🪟 <span data-l="en">Multiview and picture in picture</span><span data-l="it">Multivisione e picture in picture</span></h3><p><span data-l="en">2 or 4 channels at once; on Android phones the video keeps playing in a small window.</span><span data-l="it">2 o 4 canali insieme; sui telefoni Android il video continua in una piccola finestra.</span></p></article>
+    <article><h3>🔌 <span data-l="en">Works with your other apps</span><span data-l="it">Con le tue altre app</span></h3><p><span data-l="en">Plex, Jellyfin and Emby see it as an HDHomeRun tuner; M3U and XMLTV for TiviMate, Kodi, VLC.</span><span data-l="it">Plex, Jellyfin ed Emby lo vedono come un sintonizzatore HDHomeRun; M3U e XMLTV per TiviMate, Kodi, VLC.</span></p></article>
+    <article><h3>🔒 <span data-l="en">Private by design</span><span data-l="it">Riservato</span></h3><p><span data-l="en">Playlists only through a VPN (built-in WireGuard or yours), on by default; encrypted credentials, no telemetry.</span><span data-l="it">Playlist solo tramite VPN (WireGuard integrata o la tua), scelta accesa in modo predefinito; credenziali cifrate, nessuna telemetria.</span></p></article>
+    <article><h3>👪 <span data-l="en">For the whole family</span><span data-l="it">Per tutta la famiglia</span></h3><p><span data-l="en">Profiles, kids profiles, devices paired with a short code; in six languages.</span><span data-l="it">Profili, profili bambini, dispositivi abbinati con un codice; in sei lingue.</span></p></article>
+    <article><h3>⚡ <span data-l="en">Built for huge catalogs</span><span data-l="it">Per cataloghi enormi</span></h3><p><span data-l="en">Hundreds of thousands of titles, instant search, one card per title instead of dozens of copies.</span><span data-l="it">Centinaia di migliaia di titoli, ricerca immediata, una scheda per titolo invece di decine di copie.</span></p></article>
+  </div>
+</section>
+
+<section id="screens">
+  <h2><span data-l="en">Made for the remote</span><span data-l="it">Fatto per il telecomando</span></h2>
+  <div class="gallery">
+    <figure><img class="shot" src="screenshots/tv.jpg" alt="" loading="lazy"><figcaption><span data-l="en">Live TV</span><span data-l="it">Diretta</span></figcaption></figure>
+    <figure><img class="shot" src="screenshots/guide.jpg" alt="" loading="lazy"><figcaption><span data-l="en">TV guide</span><span data-l="it">Guida TV</span></figcaption></figure>
+    <figure><img class="shot" src="screenshots/movies.jpg" alt="" loading="lazy"><figcaption><span data-l="en">Movies</span><span data-l="it">Film</span></figcaption></figure>
+    <figure><img class="shot" src="screenshots/series.jpg" alt="" loading="lazy"><figcaption><span data-l="en">Series</span><span data-l="it">Serie</span></figcaption></figure>
+    <figure><img class="shot" src="screenshots/tv-list.jpg" alt="" loading="lazy"><figcaption><span data-l="en">Channel list</span><span data-l="it">Elenco dei canali</span></figcaption></figure>
+    <figure><img class="shot" src="screenshots/settings.jpg" alt="" loading="lazy"><figcaption><span data-l="en">Collections</span><span data-l="it">Raccolte</span></figcaption></figure>
+    <figure><img class="shot" src="screenshots/assistant-tonight.jpg" alt="" loading="lazy"><figcaption><span data-l="en">Assistant: what to watch tonight</span><span data-l="it">Assistente: cosa guardo stasera</span></figcaption></figure>
+    <figure><img class="shot" src="screenshots/assistant-once.jpg" alt="" loading="lazy"><figcaption><span data-l="en">Assistant: record just once</span><span data-l="it">Assistente: registra solo questa volta</span></figcaption></figure>
+    <figure><img class="shot" src="screenshots/assistant-rule.jpg" alt="" loading="lazy"><figcaption><span data-l="en">Assistant: a rule from a sentence</span><span data-l="it">Assistente: una regola da una frase</span></figcaption></figure>
+    <figure><img class="shot" src="screenshots/assistant-settings.jpg" alt="" loading="lazy"><figcaption><span data-l="en">Assistant settings</span><span data-l="it">Impostazioni dell'assistente</span></figcaption></figure>
+  </div>
+  <p class="small"><span data-l="en">Demo data: invented channels and guide, the Blender Studio open movies (CC BY) and a few invented titles with public-domain photos. <a href="https://github.com/interking000/kingtv/blob/main/docs/screenshots/CREDITS.md">Artwork credits</a>.</span><span data-l="it">Dati di esempio: canali e guida inventati, i film aperti del Blender Studio (CC BY) e qualche titolo inventato con foto di pubblico dominio. <a href="https://github.com/interking000/kingtv/blob/main/docs/screenshots/CREDITS.md">Crediti delle immagini</a>.</span></p>
+</section>
+
+<section id="download">
+  <h2>Download <span class="ver"></span></h2>
+  <div class="grid downloads">
+    <article><h3><span data-l="en">Server</span><span data-l="it">Server</span> · Linux</h3><p><span data-l="en">A mini PC, a NAS, a Raspberry Pi or a container keeps catalog, guide and recordings for the whole home.</span><span data-l="it">Un mini PC, un NAS, un Raspberry Pi o un container tiene catalogo, guida e registrazioni per tutta la casa.</span></p>
+      <p class="links"><a data-asset="_linux_amd64.tar.gz" href="https://github.com/interking000/kingtv/releases">x86-64</a> <a data-asset="_linux_arm64.tar.gz" href="https://github.com/interking000/kingtv/releases">ARM64</a> <a data-asset="_linux_armv7.tar.gz" href="https://github.com/interking000/kingtv/releases">ARMv7</a> <a href="https://github.com/interking000/kingtv/pkgs/container/kingtv">Docker</a></p>
+      <pre class="cmd">docker run -d --name kingtv --restart unless-stopped -p 8095:8095 -v kingtv-data:/var/lib/kingtv ghcr.io/interking000/kingtv</pre></article>
+    <article><h3>Android · Android TV · Fire TV</h3><p><span data-l="en">Native player for every format. Works with your server or on its own; updates itself.</span><span data-l="it">Player nativo per ogni formato. Funziona con il tuo server o da solo; si aggiorna da sé.</span></p>
+      <p class="links"><a data-asset=".apk" href="https://github.com/interking000/kingtv/releases">APK</a></p></article>
+    <article><h3>LG webOS</h3><p><span data-l="en">The TV app, for LG TVs in Developer Mode. Other TVs: the browser.</span><span data-l="it">L'app per le TV LG in Modalità sviluppatore. Altre TV: il browser.</span></p>
+      <p class="links"><a data-asset="_all.ipk" href="https://github.com/interking000/kingtv/releases">IPK</a></p></article>
+  </div>
+  <p class="center"><a class="button" href="https://github.com/interking000/kingtv/blob/main/docs/install.md" data-l="en">Step-by-step guide</a><a class="button" href="https://github.com/interking000/kingtv/blob/main/docs/installazione.md" data-l="it">Guida passo passo</a></p>
+</section>
+</main>
+
+<footer>
+  <img src="brand/kingtv-icon.svg" alt="" width="40" height="40">
+  <p><span data-l="en">KING•TV is free software under the <a href="https://github.com/interking000/kingtv/blob/main/LICENSE">AGPL-3.0</a>. A commercial license is available for closed products: contact <a href="https://github.com/interking000">interking000</a>.</span><span data-l="it">KING•TV è software libero con licenza <a href="https://github.com/interking000/kingtv/blob/main/LICENSE">AGPL-3.0</a>. Per prodotti chiusi è disponibile una licenza commerciale: contatta <a href="https://github.com/interking000">interking000</a>.</span></p>
+  <p class="small"><span data-l="en">KING•TV does not provide any content: playlists and folders are added by whoever uses it. This product uses the TMDB API but is not endorsed or certified by TMDB.</span><span data-l="it">KING•TV non fornisce contenuti: playlist e cartelle le aggiunge chi lo usa. Questo prodotto usa le API di TMDB ma non è approvato né certificato da TMDB.</span></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

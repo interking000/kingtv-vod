@@ -1,0 +1,48 @@
+# KING•TV with Docker Compose:
+#   mkdir kingtv-data && sudo chown 1000:1000 kingtv-data
+#   docker compose up -d
+# then open http://<server>:8095 and paste the admin token:
+#   docker compose exec kingtv cat /var/lib/kingtv/admin.token
+# Updating: docker compose pull && docker compose up -d
+services:
+  kingtv:
+    image: ghcr.io/interking000/kingtv:latest
+    container_name: kingtv
+    restart: unless-stopped
+    ports:
+      - "8095:8095"
+    environment:
+      - TZ=Europe/Rome
+      # The built-in assistant runs in the "assistant" service below.
+      - KINGTV_ASSISTANT_OLLAMA=http://assistant:11434
+    volumes:
+      # Database, recordings, downloads, backups (owned by uid 1000).
+      - ./kingtv-data:/var/lib/kingtv
+      # Your movie and series folders, read-only, for the collections.
+      - /srv/media:/srv/media:ro
+    # Graphics card for video conversion (Settings → System), optional.
+    # Intel/AMD: the device and the group that may use it (getent group render).
+    # devices:
+    #   - /dev/dri:/dev/dri
+    # group_add:
+    #   - "105"
+    # NVIDIA (with the NVIDIA Container Toolkit):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - capabilities: [gpu, video]
+
+  # The built-in assistant (Settings → Assistant), optional. It starts only
+  # with  docker compose --profile assistant up -d  and downloads a model
+  # (1–9 GB, in ./kingtv-assistant) only when you press "Turn on" in KING•TV.
+  # No port is published: only KING•TV talks to it.
+  assistant:
+    image: ollama/ollama:0.40.13
+    container_name: kingtv-assistant
+    profiles: [assistant]
+    restart: unless-stopped
+    environment:
+      - OLLAMA_CONTEXT_LENGTH=8192
+    volumes:
+      - ./kingtv-assistant:/root/.ollama

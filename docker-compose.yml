@@ -1,0 +1,18 @@
+# KING•TV en tu servidor. La imagen la compila GitHub (.github/workflows/docker.yml).
+# Solo escucha en 127.0.0.1: el acceso público va por nginx (nginx/install-nginx.sh).
+name: kingtv
+
+services:
+  kingtv:
+    image: ${KINGTV_IMAGE:-ghcr.io/interking000/kingtv:latest}
+    container_name: kingtv
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${KINGTV_PORT:-8095}:8095"
+    environment:
+      - TZ=${TZ:-Europe/Rome}
+    volumes:
+      # Base de datos, grabaciones, descargas y admin.token
+      - ./kingtv-data:/var/lib/kingtv
+      # Tus carpetas de películas y series (solo lectura)
+      - ${KINGTV_MEDIA_DIR:-./media}:/srv/media:ro

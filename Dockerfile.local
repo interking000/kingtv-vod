@@ -1,0 +1,25 @@
+# KING•TV para compilar en tu servidor. Un solo proceso de compilación (-p 1) para usar poca RAM.
+ARG GO_VERSION=1.27
+
+FROM golang:${GO_VERSION}-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -p 1 -trimpath -ldflags="-s -w" -o /out/kingtv-server ./cmd/kingtv-server
+
+FROM alpine:3.24
+RUN apk add --no-cache ffmpeg ca-certificates tzdata su-exec \
+ && addgroup -S -g 1000 kingtv && adduser -S -u 1000 -G kingtv -h /var/lib/kingtv kingtv \
+ && mkdir -p /var/lib/kingtv && chown kingtv:kingtv /var/lib/kingtv
+
+COPY --from=build /out/kingtv-server /usr/local/bin/kingtv-server
+COPY packaging/docker-entrypoint.sh /usr/local/bin/kingtv-entrypoint
+RUN chmod +x /usr/local/bin/kingtv-entrypoint
+
+USER kingtv
+VOLUME /var/lib/kingtv
+EXPOSE 8095
+ENV TZ=Europe/Rome
+HEALTHCHECK --interval=1m --timeout=5s CMD wget -q -O /dev/null http://127.0.0.1:8095/api/v1/health || exit 1
+ENTRYPOINT ["kingtv-entrypoint", "-data", "/var/lib/kingtv", "-listen", "0.0.0.0:8095"]

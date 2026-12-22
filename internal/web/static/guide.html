@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KING•TV · Guida TV</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<script src="look.js"></script>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="vod.css">
+<link rel="stylesheet" href="guide.css">
+</head>
+<body class="guide-page">
+<header class="top">
+  <nav id="tabs" class="keep">
+    <a class="tab focusable nav-link" href="/" data-icon="arrow-left" data-i18n>Menu</a>
+    <a class="tab focusable nav-link" href="/tv.html">TV</a>
+    <button class="tab focusable" data-list="all" data-i18n>Tutti</button>
+    <button class="tab focusable" data-list="favorites" data-i18n>Preferiti</button>
+    <button class="tab focusable" data-list="sport" data-i18n>Sport</button>
+  </nav>
+  <!-- The window's day and hours, then the moves; the arrows of "2 ore"
+       are icons (guide-grid.js). -->
+  <div class="guide-nav" data-i18n>
+    <span id="guide-when" class="guide-when tnum"></span>
+    <button class="chip focusable" data-move="yesterday">Ieri sera</button>
+    <button class="chip focusable" data-move="-2">◀ 2 ore</button>
+    <button class="chip focusable" data-move="now">Adesso</button>
+    <button class="chip focusable" data-move="2">2 ore ▶</button>
+    <button class="chip focusable" data-move="day">Domani sera</button>
+  </div>
+</header>
+<section id="guide-panel" class="programme-panel" hidden></section>
+<main id="guide" class="guide" aria-live="polite"></main>
+<div id="status" class="status" hidden></div>
+<script src="i18n/languages.js"></script>
+<script src="i18n.js"></script>
+<script src="icons.js"></script>
+<script src="common.js"></script>
+<script src="screensaver.js"></script>
+<script src="guide-grid.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>
