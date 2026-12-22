@@ -8,7 +8,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -p 1 -trimpath -ldflags="-s -w" -o /out/kingtv-server ./cmd/kingtv-server
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ffmpeg ca-certificates tzdata su-exec \
  && addgroup -S -g 1000 kingtv && adduser -S -u 1000 -G kingtv -h /var/lib/kingtv kingtv \
  && mkdir -p /var/lib/kingtv && chown kingtv:kingtv /var/lib/kingtv
