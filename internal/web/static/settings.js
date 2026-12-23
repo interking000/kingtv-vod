@@ -345,7 +345,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
       try { await job(); render(); } catch (e) { flash(e.message); for (const b of box.querySelectorAll("button")) b.disabled = false; }
     };
     const ways = el("div", { className: "ways stack" },
-      way(t("Con una VPN WireGuard"), t("Consigliato se hai un servizio VPN (Proton, Mullvad, NordVPN…): incolli il suo file .conf e la VPN vive dentro KingTv. Se cade, il provider non viene contattato."), () => {
+      way(t("Con una VPN WireGuard"), t("Consigliato se hai un servizio VPN (Proton, Mullvad, NordVPN…): incolli il suo file .conf e la VPN vive dentro KING•TV. Se cade, il provider non viene contattato."), () => {
         ways.replaceChildren(el("p", { className: "note" }, t("Incolla o scegli il file .conf della tua VPN, poi “Aggiungi”: subito dopo compare il modulo della playlist.")), vpnForm(null, "wireguard"),
           el("div", { className: "buttons" }, button(t("Altre scelte"), () => render())));
         const first = ways.querySelector("input, textarea");
@@ -1190,7 +1190,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
     const parts = [el("h2", {}, t("Assistente integrato"))];
     if (hw.unavailable) return [...parts, el("p", { className: "note bad" }, hw.unavailable)];
     parts.push(el("p", { className: "note" }, hw.backend === "ollama"
-      ? t("Il modello gira nel servizio \"assistant\" accanto a KingTv.")
+      ? t("Il modello gira nel servizio \"assistant\" accanto a KING•TV.")
       : t("Questo server: {ram} di RAM ({free} liberi), {disk} liberi su disco, {gpu}.", {
         ram: gbytes(hw.ram), free: gbytes(hw.ram_free), disk: gbytes(hw.disk_free), gpu: hw.gpu || t("nessuna scheda video") })),
     hw.gpu_note ? el("p", { className: "note" }, hw.gpu_note) : null);
