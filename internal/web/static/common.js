@@ -2,7 +2,7 @@
 // profile choice, the player id and API calls.
 "use strict";
 
-window.KING•TV = (() => {
+window.KingTv = (() => {
   const t = window.KingTvI18n.t;
   const store = {
     get(key, fallback) {
@@ -728,7 +728,7 @@ window.KING•TV = (() => {
   // server's messages. Also for the requests that do not go through api()
   // (backup files): admin routes need the profile as much as the token.
   function authHeaders() {
-    const headers = { "X-KING-TV-Lang": window.KingTvI18n.lang };
+    const headers = { "X-KingTV-Lang": window.KingTvI18n.lang };
     if (token()) headers.Authorization = "Bearer " + token();
     if (profileToken()) headers["X-Profile"] = profileToken();
     return headers;

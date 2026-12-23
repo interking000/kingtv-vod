@@ -18,7 +18,7 @@
 
 (() => {
   const $ = (id) => document.getElementById(id);
-  const { store, api, viewer } = window.KING•TV;
+  const { store, api, viewer } = window.KingTv;
   const t = window.KingTvI18n.t;
 
   // ---- State ----
@@ -127,7 +127,7 @@
       ? t("OK guarda · ◀ ▶ cambia cartella · Su dal primo canale: tutte le cartelle · Giallo preferito · Blu registra · Indietro chiude")
       : t("OK guarda · ◀ ▶ cambia elenco · Giallo preferito · Blu registra · Indietro chiude")) + (admin ? " · " + t("Rosso nasconde") : "");
   }
-  window.KING•TV.me().then((who) => { admin = Boolean(who && who.admin); listHint(); }).catch(() => {});
+  window.KingTv.me().then((who) => { admin = Boolean(who && who.admin); listHint(); }).catch(() => {});
 
   // Cartelle, leaving Preferiti: a folder that holds the channel. Channels
   // handed over by the guide have no folders: the full list's copy.
@@ -179,7 +179,7 @@
       flash(t("Questo dispositivo non supporta la riproduzione MPEG-TS nel browser"));
       return;
     }
-    const player = window.KING•TV.tsPlayer($("video"), url + (force ? "?force=1" : ""), {
+    const player = window.KingTv.tsPlayer($("video"), url + (force ? "?force=1" : ""), {
       live: true,
       onStart: () => { delete state.retries[channel.id]; },
       // The stream closed: another device took the connection, or the
@@ -272,7 +272,7 @@
     if (gen !== state.tuneGen) { navigator.sendBeacon(buf.stop); return true; } // zapped meanwhile
     $("status").hidden = true;
     state.buffer = buf;
-    const player = window.KING•TV.hlsPlayer($("video"), buf.url, {
+    const player = window.KingTv.hlsPlayer($("video"), buf.url, {
       onError: (type) => {
         if (state.player !== player) return;
         if (type === "ended") {
@@ -331,7 +331,7 @@
     banner.classList.toggle("browsing", browsing);
     $("banner-number").textContent = channel.number;
     $("banner-name").textContent = channel.name;
-    $("banner-logo").replaceChildren(window.KING•TV.channelArt(channel));
+    $("banner-logo").replaceChildren(window.KingTv.channelArt(channel));
     const quality = { 4: "4K", 3: "FHD", 2: "HD", 1: "SD" }[channel.quality];
     $("banner-quality").textContent = quality || "";
     $("banner-quality").hidden = !quality;
@@ -497,7 +497,7 @@
       if (start + k === o.selected && document.activeElement !== search) li.classList.add("selected");
       if (state.current && c.id === state.current.id) li.classList.add("current");
       const n = document.createElement("span"); n.className = "n"; n.textContent = c.number;
-      const logo = window.KING•TV.channelArt(c);
+      const logo = window.KingTv.channelArt(c);
       logo.classList.add("l");
       const name = document.createElement("span"); name.className = "c"; name.textContent = c.name;
       if (c.favorite) { const st = document.createElement("span"); st.className = "star"; st.textContent = "★"; name.append(st); }
@@ -684,14 +684,14 @@
     const ctl = $("controls");
     const p = state.player;
     const c = state.current;
-    KING•TV.label($("ctl-toggle"), p && p.paused ? "play" : "pause", p && p.paused ? t("Riprendi") : t("Pausa"));
+    KingTv.label($("ctl-toggle"), p && p.paused ? "play" : "pause", p && p.paused ? t("Riprendi") : t("Pausa"));
     const behind = p ? p.behind() : 0;
     const live = $("ctl-live");
     live.classList.toggle("behind", behind > 12);
-    KING•TV.label(live, behind > 12 ? "skip-forward" : "radio", behind > 12 ? t("Torna in diretta (−{time})", { time: KING•TV.clock(behind) }) : t("In diretta"));
+    KingTv.label(live, behind > 12 ? "skip-forward" : "radio", behind > 12 ? t("Torna in diretta (−{time})", { time: KingTv.clock(behind) }) : t("In diretta"));
     const fav = $("ctl-fav");
     fav.classList.toggle("on", Boolean(c && c.favorite));
-    KING•TV.label(fav, "star", c && c.favorite ? t("Preferito") + " ✓" : t("Preferito"));
+    KingTv.label(fav, "star", c && c.favorite ? t("Preferito") + " ✓" : t("Preferito"));
     ctl.hidden = false;
     // One row: drop the rarer labels until it fits (window size, "Grande"
     // text and the longer "Torna in diretta" all count). Touch has its grid.
@@ -742,7 +742,7 @@
   // Full screen where the browser allows it (phones, PCs); the TV app
   // already fills the screen.
   $("ctl-full").hidden = !(document.fullscreenEnabled && document.documentElement.requestFullscreen) || /Web0S|webOS/.test(navigator.userAgent);
-  window.KING•TV.volume($("video"), $("ctl-volume"), showControls);
+  window.KingTv.volume($("video"), $("ctl-volume"), showControls);
   document.addEventListener("fullscreenchange", () => {
     const full = Boolean(document.fullscreenElement);
     const text = full ? t("Esci dallo schermo intero") : t("Schermo intero");
@@ -805,7 +805,7 @@
     $("tl-pos").style.left = f(at) + "%";
     const late = behind > 12;
     $("tl-state").classList.toggle("behind", late);
-    $("tl-state").textContent = late ? t("−{time} dalla diretta", { time: KING•TV.clock(behind) }) : t("In diretta");
+    $("tl-state").textContent = late ? t("−{time} dalla diretta", { time: KingTv.clock(behind) }) : t("In diretta");
     tl.hidden = false;
   }
   {
@@ -848,7 +848,7 @@
     const p = state.player, behind = p ? p.behind() : 0;
     $("ctl-live").classList.toggle("behind", behind > 12);
     $("controls").classList.toggle("behind", behind > 12);
-    KING•TV.label($("ctl-live"), behind > 12 ? "skip-forward" : "radio", behind > 12 ? t("Torna in diretta (−{time})", { time: KING•TV.clock(behind) }) : t("In diretta"));
+    KingTv.label($("ctl-live"), behind > 12 ? "skip-forward" : "radio", behind > 12 ? t("Torna in diretta (−{time})", { time: KingTv.clock(behind) }) : t("In diretta"));
   } }, 1000);
 
   // ---- Recording ----
@@ -964,7 +964,7 @@
         const i = opts.indexOf(document.activeElement);
         const j = i < 0 ? 0 : i + { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[key];
         if (opts[j]) { opts[j].focus(); opts[j].scrollIntoView({ block: "nearest" }); }
-        else if (key === "ArrowUp") { window.KING•TV.holdKeyboard(picker.filter); picker.filter.focus(); }
+        else if (key === "ArrowUp") { window.KingTv.holdKeyboard(picker.filter); picker.filter.focus(); }
       } else if (/^[0-9]$/.test(key)) { closeList(); digit(key); }
       e.preventDefault();
       return;
@@ -1098,7 +1098,7 @@
 
   // ---- Start ----
   async function start() {
-    if (window.KING•TV.look.get().foldersLive) await folderLists().catch(() => {});
+    if (window.KingTv.look.get().foldersLive) await folderLists().catch(() => {});
     // No radio channels: no Radio list (nothing behind it; Cartelle has none).
     if (!state.folders && !(await load({ section: "radio" }).catch(() => [])).length) {
       LISTS.splice(LISTS.findIndex((l) => l.id === "radio"), 1);
@@ -1129,13 +1129,13 @@
     tune(channel || state.channels[0]);
   }
 
-  window.KING•TV.withToken(start);
+  window.KingTv.withToken(start);
 
   // The Android app's small window: it opens on leaving the app while the
   // video plays, and shows the picture alone.
-  if (window.KING•TV.native && window.KING•TV.native.pip) {
+  if (window.KingTv.native && window.KingTv.native.pip) {
     const video = $("video");
-    const report = () => window.KING•TV.native.pip(!video.paused && !video.ended, video.videoWidth, video.videoHeight);
+    const report = () => window.KingTv.native.pip(!video.paused && !video.ended, video.videoWidth, video.videoHeight);
     for (const e of ["playing", "pause", "ended", "emptied", "resize"]) video.addEventListener(e, report);
     window.KingTvNativePip = (on) => document.body.classList.toggle("pip", on);
     window.KingTvNativePipToggle = () => actions.toggle();

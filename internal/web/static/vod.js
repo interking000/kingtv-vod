@@ -3,7 +3,7 @@
 "use strict";
 
 (() => {
-  const { store, viewer, api, keyOf, clock, hhmm, copier, copyTarget } = window.KING•TV;
+  const { store, viewer, api, keyOf, clock, hhmm, copier, copyTarget } = window.KingTv;
   const t = window.KingTvI18n.t;
   const locale = window.KingTvI18n.locale;
   const $ = (id) => document.getElementById(id);
@@ -84,7 +84,7 @@
     const itemID = c.media === "episode" ? c.series_id : c.id;
     card.dataset.continue = itemID;
     const off = el("button", { className: "card-x focusable" });
-    window.KING•TV.label(off, "x", t("Togli da Continua a guardare"));
+    window.KingTv.label(off, "x", t("Togli da Continua a guardare"));
     off.title = t("Togli da Continua a guardare");
     off.onclick = () => hideContinue(card);
     card.addEventListener("contextmenu", async (e) => {
@@ -116,7 +116,7 @@
   // ---- Views ----
   function setTabs() {
     for (const tab of document.querySelectorAll(".tab[data-view]")) tab.classList.toggle("active", tab.dataset.view === state.view);
-    window.KING•TV.bottomNav(["recordings", "downloads", "mylist"].includes(state.view) ? "more" : state.view);
+    window.KingTv.bottomNav(["recordings", "downloads", "mylist"].includes(state.view) ? "more" : state.view);
   }
 
   // Every render() has a number; a view's answer that arrives after a newer
@@ -166,7 +166,7 @@
     const box = el("div", { className: "empty-state" }, window.KingTvIcons ? window.KingTvIcons.icon(icon) : null, el("p", {}, text));
     if (action) {
       const b = el("button", { className: "button focusable", type: "button" });
-      window.KING•TV.label(b, action[0], action[1]);
+      window.KingTv.label(b, action[0], action[1]);
       b.onclick = action[2];
       box.append(b);
     }
@@ -179,7 +179,7 @@
   // the open one, remembered as folder.<kind>. ----
   const LOOK_KEY = { live: "foldersLive", movie: "foldersMovie", series: "foldersSeries" };
   const KIND = { tv: "live", movie: "movie", series: "series" };
-  const foldersOn = (kind) => Boolean(window.KING•TV.look.get()[LOOK_KEY[kind]]);
+  const foldersOn = (kind) => Boolean(window.KingTv.look.get()[LOOK_KEY[kind]]);
   const openFolder = (view) => KIND[view] && foldersOn(KIND[view]) ? store.get("folder." + KIND[view], null) : null;
   // Category ids repeat across subscriptions and may hold ':': whole keys only.
   const folderKey = (f) => f.subscription + ":" + f.id;
@@ -203,7 +203,7 @@
       // Cartelle again from inside a folder: back to the folders.
       c.onclick = () => {
         if (v && on) { closeFolder(kind); return; }
-        window.KING•TV.look.set({ [LOOK_KEY[kind]]: v });
+        window.KingTv.look.set({ [LOOK_KEY[kind]]: v });
         render().then(() => { const a = $("content").querySelector("[data-vista].active"); if (a) a.focus(); });
       };
       return c;
@@ -213,7 +213,7 @@
   function folderChips(kind, open) {
     const c = el("button", { className: "chip focusable active" });
     // Tutti and Preferiti in today's language, not the stored one.
-    window.KING•TV.label(c, "folder", isAll(open) ? ALL.name : folderKey(open) === folderKey(FAVORITES) ? FAVORITES.name : open.name);
+    window.KingTv.label(c, "folder", isAll(open) ? ALL.name : folderKey(open) === folderKey(FAVORITES) ? FAVORITES.name : open.name);
     c.title = t("Tutte le cartelle");
     c.onclick = () => closeFolder(kind);
     return [el("span", { className: "chip-label" }, t("Cartella")), c];
@@ -250,7 +250,7 @@
     // Gone or emptied since (a sync, a hidden category): the folders.
     if (open && !channels.length) { store.set("folder.live", null); return renderTV(main); }
     const guide = el("a", { className: "chip focusable", href: "/guide.html" });
-    window.KING•TV.label(guide, "calendar-days", t("Guida TV"));
+    window.KingTv.label(guide, "calendar-days", t("Guida TV"));
     if (folders && !open) {
       const counts = {};
       for (const c of channels) for (const k of c.folders || []) counts[k] = (counts[k] || 0) + 1;
@@ -277,7 +277,7 @@
       const p = c.now;
       const pct = p ? Math.min(100, Math.max(0, ((now - p.start) / (p.stop - p.start)) * 100)) : 0;
       const b = el("button", { className: "focusable" }, el("span", { className: "num" }, c.number || ""),
-        window.KING•TV.channelArt(c),
+        window.KingTv.channelArt(c),
         el("span", { className: "what" }, el("strong", {}, (c.favorite ? "★ " : "") + c.name),
           el("span", {}, p ? hhmm(p.start) + " " + p.title : t("Nessuna informazione")),
           c.next ? el("span", {}, t("Dopo: {time} {title}", { time: hhmm(c.next.start), title: c.next.title })) : null,
@@ -313,7 +313,7 @@
   // of the channel's colour (the guide rarely has programme pictures).
   function channelHero(c) {
     const p = c.now;
-    return { title: p ? p.title : c.name, eyebrow: t("In onda adesso"), mark: el("span", { className: "hero-mark" }, window.KING•TV.channelArt(c)),
+    return { title: p ? p.title : c.name, eyebrow: t("In onda adesso"), mark: el("span", { className: "hero-mark" }, window.KingTv.channelArt(c)),
       text: [(c.number ? c.number + " · " : "") + c.name, p ? hhmm(p.start) + " – " + hhmm(p.stop) : "", c.next ? t("A seguire") + " · " + c.next.title : ""],
       art: () => {
         const glow = el("div", { className: "hero-art ch-glow" });
@@ -520,7 +520,7 @@
     const compact = hero.classList.contains("compact");
     const buttons = (compact ? [] : h.actions || []).map(([kind, icon, text, fn]) => {
       const b = el("button", { className: "button focusable " + kind });
-      window.KING•TV.label(b, icon, text);
+      window.KingTv.label(b, icon, text);
       b.onclick = fn;
       return b;
     });
@@ -545,7 +545,7 @@
     const art = d.backdrop ? await fadedArt(d.backdrop, hero, !hero.classList.contains("under")) : null;
     if (heroShown !== h) return;
     setArt(hero, art);
-    window.KING•TV.setAmbient(d.backdrop || h.poster || "");
+    window.KingTv.setAmbient(d.backdrop || h.poster || "");
   }
 
   // Home's hero lies under the header: the bar is clear while it is over
@@ -575,7 +575,7 @@
   function channelCard(c) {
     const p = c.now;
     const tile = el("div", { className: "poster ch-tile" },
-      el("span", { className: "ch-head" }, window.KING•TV.channelArt(c), el("span", { className: "ch-num tnum" }, c.number || "")),
+      el("span", { className: "ch-head" }, window.KingTv.channelArt(c), el("span", { className: "ch-num tnum" }, c.number || "")),
       el("span", { className: "eyebrow tnum" }, p ? t("In onda") + " · " + hhmm(p.start) + " – " + hhmm(p.stop) : c.name),
       el("strong", { className: "ch-now" }, p ? p.title : t("Nessuna informazione")),
       p ? el("span", { className: "ch-bar" }, el("span", { style: "width:" + onAir(p) + "%" })) : null,
@@ -627,7 +627,7 @@
   // profile): the box then suggests as usual. Any other error (the model
   // still loading, a timeout) is shown, not swapped for suggestions.
   async function recordWish(text, result) {
-    const who = await window.KING•TV.me().catch(() => null);
+    const who = await window.KingTv.me().catch(() => null);
     if (who && who.profile && who.profile.kind === "kids") return false;
     let p;
     try { p = await api("POST", "/api/v1/assistant/rule", { text }); } catch (e) { if (e.status === 403) return false; throw e; }
@@ -684,7 +684,7 @@
       return card;
     }
     const now = Date.now() / 1000, onAir = p.start <= now && now < p.stop;
-    const art = el("div", { className: "poster channel-art" }, window.KING•TV.channelArt({ name: p.channel, logo: p.image }));
+    const art = el("div", { className: "poster channel-art" }, window.KingTv.channelArt({ name: p.channel, logo: p.image }));
     const card = el("button", { className: "card wide focusable pick" }, art,
       el("span", { className: "label" }, p.title),
       el("span", { className: "sub" }, (onAir ? t("In onda ora") : hhmm(p.start)) + " · " + p.channel), why);
@@ -772,7 +772,7 @@
     };
     const chip = (text, active, fn, icon) => {
       const c = el("button", { className: "chip focusable" + (active ? " active" : "") });
-      window.KING•TV.label(c, icon, text);
+      window.KingTv.label(c, icon, text);
       c.onclick = fn;
       return c;
     };
@@ -849,7 +849,7 @@
   async function renderRecordings(main) {
     const my = renderSeq;
     const [list, space, who] = await Promise.all([api("GET", "/api/v1/recordings"), api("GET", "/api/v1/recordings/space"),
-      window.KING•TV.me().catch(() => null)]);
+      window.KingTv.me().catch(() => null)]);
     const kids = who && who.profile && who.profile.kind === "kids";
     const copyHere = !kids && copyTarget();
     const gb = (b) => b >= 1e9 ? (b / 1e9).toLocaleString(locale, { maximumFractionDigits: 1 }) + " GB"
@@ -877,14 +877,14 @@
         const actions = [];
         if (!kids && r.status === "recording") {
           const stop = el("button", { className: "focusable small" });
-          window.KING•TV.label(stop, null, t("Ferma"));
+          window.KingTv.label(stop, null, t("Ferma"));
           stop.onclick = () => stopRecording(r.id);
           actions.push(stop);
         }
         if (copyHere && r.status === "completed") actions.push(copyButton("small", () => copyFiles([["recording", r.id, r.title + " · " + r.channel]])));
         if (!kids) {
           const del = el("button", { className: "focusable small danger" });
-          window.KING•TV.label(del, r.status === "scheduled" ? "x" : "trash", r.status === "scheduled" ? t("Annulla") : t("Elimina"));
+          window.KingTv.label(del, r.status === "scheduled" ? "x" : "trash", r.status === "scheduled" ? t("Annulla") : t("Elimina"));
           del.onclick = () => deleteRecording(r.id, r.status);
           actions.push(del);
         }
@@ -911,7 +911,7 @@
   async function addListButton(item) {
     const b = el("button", { className: "button focusable mylist" });
     let on = false;
-    const draw = () => window.KING•TV.label(b, on ? "bookmark-check" : "bookmark", on ? t("Nella mia lista") : t("La mia lista"));
+    const draw = () => window.KingTv.label(b, on ? "bookmark-check" : "bookmark", on ? t("Nella mia lista") : t("La mia lista"));
     draw();
     b.onclick = async () => {
       try { on = (await api("PUT", "/api/v1/mylist/" + item.id, { on: !on })).on; draw(); flash(on ? t("Aggiunto alla tua lista") : t("Tolto dalla tua lista")); }
@@ -933,7 +933,7 @@
   }
   // The Download tab appears where downloads exist (not for kids).
   function showDownloadsTab() {
-    window.KING•TV.me().then((who) => {
+    window.KingTv.me().then((who) => {
       if (who && who.profile && who.profile.kind === "kids") return;
       downloadList().then((list) => { const tab = document.querySelector('.tab[data-view="downloads"]'); if (list && tab) tab.hidden = false; });
     }).catch(() => {});
@@ -1225,7 +1225,7 @@
     if (d.trailer) {
       const a = el("a", { className: "button focusable trailer", href: "https://www.youtube.com/watch?v=" + encodeURIComponent(d.trailer),
         target: "_blank", rel: "noopener noreferrer" });
-      window.KING•TV.label(a, "circle-play", "Trailer");
+      window.KingTv.label(a, "circle-play", "Trailer");
       $("detail-actions").append(a);
     }
     // The backdrop over the whole top of the page, fading into the ambient;
@@ -1233,7 +1233,7 @@
     $("detail-image").hidden = Boolean(d.backdrop) || !item.logo;
     panel.classList.toggle("with-backdrop", Boolean(d.backdrop));
     if (d.backdrop) {
-      window.KING•TV.setAmbient(d.backdrop);
+      window.KingTv.setAmbient(d.backdrop);
       const art = await fadedArt(d.backdrop, $("detail-art"), false, true);
       if (state.detail === item) setArt($("detail-art"), art);
     }
@@ -1272,7 +1272,7 @@
   }
   const dlState = { queued: t("In coda"), downloading: t("In download"), paused: t("In pausa"), done: t("Scaricato"), failed: t("Non riuscito") };
   async function addDownloadButtons(item, season, eps) {
-    const who = await window.KING•TV.me().catch(() => null);
+    const who = await window.KingTv.me().catch(() => null);
     const list = await downloadList(true);
     if (!list || state.detail !== item || (who && who.profile && who.profile.kind === "kids")) return;
     if (item.kind === "series") {
@@ -1285,7 +1285,7 @@
     const actions = $("detail-actions");
     const add = (label, body) => {
       const b = el("button", { className: "button focusable download" });
-      window.KING•TV.label(b, "download", label);
+      window.KingTv.label(b, "download", label);
       b.onclick = async () => {
         try {
           const r = await api("POST", "/api/v1/downloads", body);
@@ -1328,7 +1328,7 @@
   const copyLabel = () => (copyTarget() === "tv" ? t("Su USB") : t("Sul telefono"));
   function copyButton(className, onclick) {
     const b = el("button", { className: className + " focusable copy" });
-    window.KING•TV.label(b, copyTarget() === "tv" ? "usb" : "smartphone", copyLabel());
+    window.KingTv.label(b, copyTarget() === "tv" ? "usb" : "smartphone", copyLabel());
     b.onclick = onclick;
     return b;
   }
@@ -1366,7 +1366,7 @@
   // disk, or a choice among the episodes there.
   async function addCopyButton(item, ready) {
     if (!copyTarget() || !ready.length) return;
-    const who = await window.KING•TV.me().catch(() => null);
+    const who = await window.KingTv.me().catch(() => null);
     const actions = $("detail-actions");
     if (state.detail !== item || (who && who.profile && who.profile.kind === "kids") || actions.querySelector(".copy")) return;
     actions.insertBefore(copyButton("button", () => (item.kind === "movie" ? copyFiles(ready) : chooseEpisodes(item, ready))), actions.querySelector(".trailer"));
@@ -1400,7 +1400,7 @@
       box.append(el("p", { className: "empty" }, info.folder ? t("Cartella: {folder}", { folder: info.folder }) : t("Nessuna cartella: si sceglie alla prima copia")));
       if (info.kind === "app") box.append(el("p", { className: "empty warn" }, t("Su questo box i file copiati si cancellano se disinstalli KING•TV")));
       const tools = el("div", { className: "dl-buttons copy-tools" });
-      const tool = (icon, text, onclick) => { const b = el("button", { className: "focusable small" }); window.KING•TV.label(b, icon, text); b.onclick = onclick; tools.append(b); };
+      const tool = (icon, text, onclick) => { const b = el("button", { className: "focusable small" }); window.KingTv.label(b, icon, text); b.onclick = onclick; tools.append(b); };
       tool("folder", t("Scegli cartella"), () => copier.chooseFolder(false));
       if (target === "phone" && info.kind !== "movies") tool("smartphone", t("Usa Movies/KING•TV"), () => { copier.chooseFolder(true); redrawCopies(); });
       box.append(tools);
@@ -1426,7 +1426,7 @@
         c.name ? el("small", { className: "empty" }, c.name) : null,
         going ? el("span", { className: "bar" }, el("div", { style: "width:" + Math.min(100, c.percent || 0) + "%" })) : null));
       const b = el("button", { className: "focusable small" + (kept ? "" : " danger") });
-      window.KING•TV.label(b, kept ? "check" : "x", kept ? t("Togli") : t("Annulla"));
+      window.KingTv.label(b, kept ? "check" : "x", kept ? t("Togli") : t("Annulla"));
       b.onclick = () => {
         if (!kept && !confirm(t("Annullare la copia di “{title}”? Il pezzo già copiato si cancella.", { title: c.title || c.name }))) return;
         copier.cancelCopy(String(c.id));
@@ -1497,18 +1497,18 @@
     const main = [];
     if (resume) {
       const r = el("button", { className: "button primary focusable" });
-      window.KING•TV.label(r, "play", t("Riprendi da {time}", { time: clock(resume.position) }));
+      window.KingTv.label(r, "play", t("Riprendi da {time}", { time: clock(resume.position) }));
       r.onclick = () => play("movie", item.id, item.display_title, resume.position);
       main.push(r);
     }
     const start = el("button", { className: "button focusable" + (resume ? "" : " primary") });
-    window.KING•TV.label(start, resume ? "undo-2" : "play", resume ? t("Dall'inizio") : t("Guarda"));
+    window.KingTv.label(start, resume ? "undo-2" : "play", resume ? t("Dall'inizio") : t("Guarda"));
     start.onclick = () => play("movie", item.id, item.display_title, 0);
     main.push(start);
     if (item.variant_count > 1) {
       const v = el("button", { className: "button focusable" });
       v.dataset.variants = "1";
-      window.KING•TV.label(v, "layers", t("Altre versioni"));
+      window.KingTv.label(v, "layers", t("Altre versioni"));
       v.onclick = () => showVariants(item);
       main.push(v);
     }
@@ -1523,7 +1523,7 @@
   async function showVariants(item) {
     let list = await api("GET", "/api/v1/items/" + item.id + "/variants");
     // A device that can't decode past 1080p (Fire TV Stick) gets the 4K ones last: they'd fail.
-    const native = window.KING•TV.native;
+    const native = window.KingTv.native;
     if (native && typeof native.decodes === "function" && !native.decodes(2560, 1440)) list = [...list.filter((v) => v.quality !== 4), ...list.filter((v) => v.quality === 4)];
     $("episodes").className = "episodes";
     $("episodes").replaceChildren(...list.map((v) => {
@@ -1581,7 +1581,7 @@
     if (next) {
       const code = { episode: "S" + next.season + "E" + next.number };
       const go = el("button", { className: "button primary focusable" });
-      window.KING•TV.label(go, "play", next.progress && !next.progress.completed ? t("Riprendi {episode}", code) : t("Guarda {episode}", code));
+      window.KingTv.label(go, "play", next.progress && !next.progress.completed ? t("Riprendi {episode}", code) : t("Guarda {episode}", code));
       go.onclick = () => play("episode", next.id, item.display_title + " · S" + next.season + "E" + next.number + " " + next.title,
         next.progress && !next.progress.completed ? next.progress.position : 0);
       $("detail-actions").prepend(go);
@@ -1613,7 +1613,7 @@
     if (!state.play) state.playFrom = document.activeElement;
     let sess, forced = false;
     flash(mode === "remux" ? t("Preparazione della conversione…") : t("Avvio…"));
-    const native = window.KING•TV.native;
+    const native = window.KingTv.native;
     // The Android player reads MKV, AC-3, HEVC: the file as it is.
     const ask = { viewer, mode: native ? "direct" : mode || "" };
     const vodSession = (body) => api("POST", "/api/v1/vod/" + media + "/" + id + "/session", body);
@@ -1689,13 +1689,13 @@
     // off with the player open).
     const audio = ctx.sess.audio && ctx.sess.audio.find((tr) => tr.index === chooseTracks(ctx.sess).audio);
     const progress = (ctx.media === "movie" || ctx.media === "episode") ? {
-      url: "/api/v1/progress/" + ctx.media + "/" + ctx.id, token: window.KING•TV.token(),
-      profile: window.KING•TV.store.get("profile", ""), offset: ctx.offset || 0, duration: ctx.sess.duration || 0,
+      url: "/api/v1/progress/" + ctx.media + "/" + ctx.id, token: window.KingTv.token(),
+      profile: window.KingTv.store.get("profile", ""), offset: ctx.offset || 0, duration: ctx.sess.duration || 0,
     } : null;
     // A converted stream cannot seek: the player reopens it from the new time.
     const restart = ctx.restart || (ctx.sess.mode === "remux"
       ? { url: ctx.sess.url + "?audio=" + (ctx.sess.default_audio || 0) + "&sub=-1&t=", offset: ctx.offset || 0, duration: ctx.sess.duration || 0 } : null);
-    window.KING•TV.native.play(JSON.stringify({ url, title: ctx.title, start, live: Boolean(ctx.live),
+    window.KingTv.native.play(JSON.stringify({ url, title: ctx.title, start, live: Boolean(ctx.live),
       episode: ctx.media === "episode", next: ctx.sess.next ? ctx.sess.next.title : "", markers: ctx.sess.markers || null,
       audio_language: audio && audio.language ? audio.language : "", progress, restart }));
   }
@@ -1734,7 +1734,7 @@
   // Android "Back": close what is open, then the menu's home; false lets
   // the app go to the background.
   window.KingTvNativeBack = () => {
-    if (window.KING•TV.sheetOpen()) { window.KING•TV.closeSheet(); return true; }
+    if (window.KingTv.sheetOpen()) { window.KingTv.closeSheet(); return true; }
     // Panels with a Back of their own (my profile, the update notice, the
     // PIN of "Chi guarda?"); not the profile choice or pairing, where Back
     // still sends the app to the background.
@@ -1908,7 +1908,7 @@
   function updateToggle() {
     const p = state.play;
     const paused = p && (p.ts ? p.ts.paused : video.paused);
-    window.KING•TV.label($("player-toggle"), paused ? "play" : "pause", paused ? t("Riprendi") : t("Pausa"));
+    window.KingTv.label($("player-toggle"), paused ? "play" : "pause", paused ? t("Riprendi") : t("Pausa"));
   }
   video.addEventListener("play", updateToggle);
   video.addEventListener("pause", updateToggle);
@@ -2248,7 +2248,7 @@
       const scrim = el("div", { className: "scrim" });
       const buttons = options.map(([value, text, icon]) => {
         const b = el("button", { className: "chip focusable" }, el("span", { className: "name" }, text));
-        if (icon) window.KING•TV.label(b, icon, text);
+        if (icon) window.KingTv.label(b, icon, text);
         b.onclick = () => close(value);
         return b;
       });
@@ -2279,10 +2279,10 @@
     // chosen second (?t=). Finished MP4 files are seekable as they are.
     const isTS = growing || Boolean(ts);
     const startSec = from === "live" ? Math.max(0, recorded - 4) : 0;
-    if (window.KING•TV.native) {
+    if (window.KingTv.native) {
       // Apps before 0.6.7 show a dead time bar on a reopened stream: a
       // finished TS goes to them as a plain file, as it did then.
-      const reopen = growing || (isTS && !window.KING•TV.newerVersion("0.6.7", window.KING•TV.native.version()));
+      const reopen = growing || (isTS && !window.KingTv.newerVersion("0.6.7", window.KingTv.native.version()));
       playNative({ media: "recording", id: r.id, title: r.title + " · " + r.channel, startAt: 0, live: growing,
         sess: { mode: "direct", url: reopen ? url + "?t=" + from : url },
         restart: reopen ? { url: url + "?t=", offset: startSec, duration: Math.max(1, growing ? recorded : length || 0), grows: growing } : null });
@@ -2364,7 +2364,7 @@
     p.offset = from === "live" ? Math.max(0, duration() - 4) : Math.max(0, from);
     const url = p.sess.url + (p.recording ? "?t=" : "?ts=1&audio=" + (p.audio || 0) + "&sub=" + (p.sub == null ? -1 : p.sub) + "&t=")
       + (from === "live" ? "live" : Math.floor(p.offset)) + (force ? "&force=" + Date.now() : "");
-    p.ts = window.KING•TV.tsPlayer(video, url, { live: true, onError: p.recording ? recordingError : catchupError });
+    p.ts = window.KingTv.tsPlayer(video, url, { live: true, onError: p.recording ? recordingError : catchupError });
     if (!p.recording) startSubtitles();
     showBar();
   }
@@ -2452,7 +2452,7 @@
     // Scrolled by the least that shows it whole (scroll-margin keeps the
     // focus ring in view): focus() alone centres a card that is off screen,
     // so quick presses made a row jump back and forth.
-    window.KING•TV.holdKeyboard(best);
+    window.KingTv.holdKeyboard(best);
     best.focus({ preventScroll: true });
     best.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
@@ -2528,7 +2528,7 @@
       else if (openFolder(state.view)) closeFolder(KIND[state.view]); // Cartelle: back to the folders
       // As on Android: Back goes to Home, and from Home leaves the TV app
       // (webOS and Tizen hand Back to the page; Tizen closes only via its API).
-      else if (!window.KING•TV.native && state.view !== "home") { state.view = "home"; render(); }
+      else if (!window.KingTv.native && state.view !== "home") { state.view = "home"; render(); }
       else if (/Web0S|webOS|Tizen/.test(navigator.userAgent) && state.view === "home") {
         try { window.tizen.application.getCurrentApplication().exit(); } catch { window.close(); }
       }
@@ -2608,7 +2608,7 @@
   // page already fills the screen. A phone turns to landscape.
   const canFullscreen = Boolean(document.fullscreenEnabled && $("player").requestFullscreen) && !/Web0S|webOS/.test(navigator.userAgent);
   $("player-full").hidden = !canFullscreen;
-  window.KING•TV.volume(video, $("player-volume"), showBar);
+  window.KingTv.volume(video, $("player-volume"), showBar);
   function toggleFullscreen() {
     if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
     $("player").requestFullscreen({ navigationUI: "hide" }).then(() => {
@@ -2617,14 +2617,14 @@
   }
   document.addEventListener("fullscreenchange", () => {
     const full = Boolean(document.fullscreenElement);
-    window.KING•TV.label($("player-full"), full ? "minimize" : "maximize", full ? t("Esci dallo schermo intero") : t("Schermo intero"));
+    window.KingTv.label($("player-full"), full ? "minimize" : "maximize", full ? t("Esci dallo schermo intero") : t("Schermo intero"));
   });
 
   addEventListener("pagehide", () => saveProgress());
   // From the TV ("from the start") or the guide ("watch again"):
   // /?catchup=CHANNEL&start=…&stop=…&title=…&back=…
   const asked = new URLSearchParams(location.search);
-  window.KING•TV.withToken(() => {
+  window.KingTv.withToken(() => {
     render();
     showDownloadsTab();
     if (asked.get("catchup")) {

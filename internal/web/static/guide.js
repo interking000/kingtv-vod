@@ -4,7 +4,7 @@
 "use strict";
 
 (() => {
-  const { keyOf } = window.KING•TV;
+  const { keyOf } = window.KingTv;
   const $ = (id) => document.getElementById(id);
   let statusTimer;
   function flash(text) {
@@ -30,12 +30,12 @@
     if (keyOf(e) === "OK" && document.activeElement) { document.activeElement.click(); e.preventDefault(); }
   });
 
-  window.KING•TV.bottomNav("more");
-  window.KING•TV.withToken(() => grid.load());
+  window.KingTv.bottomNav("more");
+  window.KingTv.withToken(() => grid.load());
 
   // Android "Back" goes through the page's own Back handling.
   window.KingTvNativeBack = () => {
-    if (window.KING•TV.sheetOpen()) { window.KING•TV.closeSheet(); return true; }
+    if (window.KingTv.sheetOpen()) { window.KingTv.closeSheet(); return true; }
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
     return true;
   };

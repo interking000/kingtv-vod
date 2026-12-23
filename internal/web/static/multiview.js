@@ -10,7 +10,7 @@
 
 (() => {
   const $ = (id) => document.getElementById(id);
-  const { store, api, viewer, keyOf } = window.KING•TV;
+  const { store, api, viewer, keyOf } = window.KingTv;
   const t = window.KingTvI18n.t;
   const icon = (name) => window.KingTvIcons.icon(name);
 
@@ -72,7 +72,7 @@
       cell.box.append(el("div", { className: "mv-empty" }, icon("plus"), el("span", {}, message || t("Scegli un canale"))));
       return;
     }
-    const label = el("div", { className: "mv-label" }, el("span", { className: "number" }, String(c.number)), window.KING•TV.channelArt(c),
+    const label = el("div", { className: "mv-label" }, el("span", { className: "number" }, String(c.number)), window.KingTv.channelArt(c),
       el("span", { className: "name" }, c.name), el("span", { className: "now" }, c.now ? c.now.title : ""));
     if (cell.i === state.active) label.append(icon("volume-2"));
     cell.box.append(label);
@@ -100,7 +100,7 @@
     } catch (e) { if (cell.gen === gen) render(cell, e.message); return; }
     if (cell.gen !== gen) return; // changed meanwhile
     if (!window.mpegts || !mpegts.isSupported()) { render(cell, t("Questo dispositivo non supporta la riproduzione MPEG-TS nel browser")); return; }
-    const player = window.KING•TV.tsPlayer(cell.video, url, {
+    const player = window.KingTv.tsPlayer(cell.video, url, {
       live: true,
       onError: (type, detail, info) => {
         if (cell.player !== player) return;
@@ -165,7 +165,7 @@
     const start = Math.max(0, Math.min(p.selected - Math.floor(rows / 2), state.channels.length - rows));
     $("mv-pick-items").replaceChildren(...state.channels.slice(start, start + rows).map((c, k) => {
       const li = el("li", { className: start + k === p.selected ? "selected" : "" }, el("span", { className: "number" }, String(c.number)),
-        window.KING•TV.channelArt(c), el("span", {}, c.name), el("span", { className: "now" }, c.now ? c.now.title : ""));
+        window.KingTv.channelArt(c), el("span", {}, c.name), el("span", { className: "now" }, c.now ? c.now.title : ""));
       li.onclick = (e) => { e.stopPropagation(); p.selected = start + k; choose(); };
       return li;
     }));
@@ -267,7 +267,7 @@
     if (!state.ids.some(Boolean)) openPick(0);
   }
 
-  window.KING•TV.withToken(start);
+  window.KingTv.withToken(start);
 
   window.KingTvNativeBack = () => {
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));

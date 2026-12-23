@@ -26,7 +26,7 @@
 "use strict";
 
 window.GuideGrid = (() => {
-  const { store, api, keyOf, hhmm } = window.KING•TV;
+  const { store, api, keyOf, hhmm } = window.KingTv;
   const t = window.KingTvI18n.t;
   const el = (tag, props = {}, ...children) => {
     const e = Object.assign(document.createElement(tag), props);
@@ -61,7 +61,7 @@ window.GuideGrid = (() => {
   // fonts of some TVs (an empty box).
   function iconButton(className, icon, text, onclick) {
     const b = el("button", { className, onclick });
-    window.KING•TV.label(b, icon, text);
+    window.KingTv.label(b, icon, text);
     return b;
   }
 
@@ -76,7 +76,7 @@ window.GuideGrid = (() => {
     // seq: windows asked, done: the last one answered (they can arrive out of
     // order). shown: the programme described in the panel, open: with its actions.
     const state = { from: slot(Date.now() / 1000), list: o.list || store.get("guideList", "all"), rows: [], kids: false, seq: 0, done: 0, shown: null, open: false };
-    window.KING•TV.me().then((me) => { state.kids = Boolean(me && me.profile && me.profile.kind === "kids"); }).catch(() => {});
+    window.KingTv.me().then((me) => { state.kids = Boolean(me && me.profile && me.profile.kind === "kids"); }).catch(() => {});
     const $$ = (sel) => [...container.querySelectorAll(sel)];
     const inToolbar = (node) => Boolean(toolbar && node && toolbar.contains(node));
 
@@ -159,7 +159,7 @@ window.GuideGrid = (() => {
           n.style.left = pct(now) + "%";
           line.prepend(n);
         }
-        const name = el("div", { className: "name" }, el("b", { className: "tnum" }, r.channel.number || ""), window.KING•TV.channelArt(r.channel),
+        const name = el("div", { className: "name" }, el("b", { className: "tnum" }, r.channel.number || ""), window.KingTv.channelArt(r.channel),
           el("span", { className: "ch-name" }, r.channel.name),
           r.channel.catchup_days ? el("small", { className: "archive", title: t("Archivio di {days} giorni", { days: r.channel.catchup_days }) }, "↺") : null);
         return el("div", { className: "guide-row" }, name, line);
@@ -237,7 +237,7 @@ window.GuideGrid = (() => {
       // The guide's picture, else the channel's logo on a tile tinted with
       // the colour of its monogram (guide.css darkens it).
       const tile = () => {
-        const art = window.KING•TV.channelArt(row.channel), box = el("div", { className: "art tile" }, art);
+        const art = window.KingTv.channelArt(row.channel), box = el("div", { className: "art tile" }, art);
         // A logo that fails to load becomes the monogram after channelArt's own onerror.
         const tint = () => { const a = box.firstElementChild; if (a && a.style.backgroundColor) box.style.backgroundColor = a.style.backgroundColor; };
         tint();
@@ -378,8 +378,8 @@ window.GuideGrid = (() => {
     if (toolbar) {
       // Chevrons instead of ◀ ▶: those glyphs are missing from some TV fonts.
       const back = toolbar.querySelector('[data-move="-2"]'), ahead = toolbar.querySelector('[data-move="2"]');
-      if (back) { window.KING•TV.label(back, "chevron-left", t("2 ore")); back.setAttribute("aria-label", t("2 ore prima")); }
-      if (ahead) { window.KING•TV.label(ahead, "chevron-right", t("2 ore")); ahead.append(ahead.firstChild); ahead.setAttribute("aria-label", t("2 ore dopo")); }
+      if (back) { window.KingTv.label(back, "chevron-left", t("2 ore")); back.setAttribute("aria-label", t("2 ore prima")); }
+      if (ahead) { window.KingTv.label(ahead, "chevron-right", t("2 ore")); ahead.append(ahead.firstChild); ahead.setAttribute("aria-label", t("2 ore dopo")); }
       for (const b of toolbar.querySelectorAll("[data-list]")) b.onclick = () => setList(b.dataset.list);
       for (const b of toolbar.querySelectorAll("[data-move]")) b.onclick = () => jump(b.dataset.move);
       for (const b of toolbar.querySelectorAll("[data-close]")) b.onclick = () => o.onClose && o.onClose();

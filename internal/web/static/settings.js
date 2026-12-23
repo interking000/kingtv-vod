@@ -7,7 +7,7 @@
 const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o; }, {});
 
 (() => {
-  const { store, api, hhmm, countryName, proposeCountry } = window.KING•TV;
+  const { store, api, hhmm, countryName, proposeCountry } = window.KingTv;
   const t = window.KingTvI18n.t;
   const locale = window.KingTvI18n.locale;
   const $ = (id) => document.getElementById(id);
@@ -345,7 +345,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
       try { await job(); render(); } catch (e) { flash(e.message); for (const b of box.querySelectorAll("button")) b.disabled = false; }
     };
     const ways = el("div", { className: "ways stack" },
-      way(t("Con una VPN WireGuard"), t("Consigliato se hai un servizio VPN (Proton, Mullvad, NordVPN…): incolli il suo file .conf e la VPN vive dentro KING•TV. Se cade, il provider non viene contattato."), () => {
+      way(t("Con una VPN WireGuard"), t("Consigliato se hai un servizio VPN (Proton, Mullvad, NordVPN…): incolli il suo file .conf e la VPN vive dentro KingTv. Se cade, il provider non viene contattato."), () => {
         ways.replaceChildren(el("p", { className: "note" }, t("Incolla o scegli il file .conf della tua VPN, poi “Aggiungi”: subito dopo compare il modulo della playlist.")), vpnForm(null, "wireguard"),
           el("div", { className: "buttons" }, button(t("Altre scelte"), () => render())));
         const first = ways.querySelector("input, textarea");
@@ -512,7 +512,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
     return new Promise((resolve, reject) => {
       const x = new XMLHttpRequest();
       x.open(method, path);
-      const headers = window.KING•TV.authHeaders();
+      const headers = window.KingTv.authHeaders();
       for (const k of Object.keys(headers)) x.setRequestHeader(k, headers[k]);
       bar.hidden = false;
       bar.firstChild.style.width = "0%";
@@ -677,7 +677,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
   // The address the provider sees (asked through the VPN, filled in when it comes).
   function publicIP(id) {
     const b = el("b", {}, "…");
-    api("GET", "/api/v1/vpn/" + id + "/ip").then((r) => { b.textContent = r.ip + (r.country ? " (" + window.KING•TV.countryName(r.country) + ")" : ""); })
+    api("GET", "/api/v1/vpn/" + id + "/ip").then((r) => { b.textContent = r.ip + (r.country ? " (" + window.KingTv.countryName(r.country) + ")" : ""); })
       .catch(() => { b.textContent = "?"; });
     return el("span", {}, t("IP visto dal provider") + " ", b);
   }
@@ -950,9 +950,9 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
         (status.next_catalog ? " " + t("Prossimo aggiornamento del catalogo: {when}.", { when: when(status.next_catalog) }) : "")), form);
     const update = await api("GET", "/api/v1/update").catch(() => null);
     if (update) parts.push(...updateSection(update));
-    if (window.KING•TV.native) {
-      const appButtons = el("div", { className: "buttons" }, button(t("Cambia server"), () => window.KING•TV.native.changeServer()));
-      parts.push(el("h2", {}, "App"), el("p", { className: "note" }, t("KING•TV per Android {version}, collegata a {server}.", { version: window.KING•TV.native.version(), server: location.origin })),
+    if (window.KingTv.native) {
+      const appButtons = el("div", { className: "buttons" }, button(t("Cambia server"), () => window.KingTv.native.changeServer()));
+      parts.push(el("h2", {}, "App"), el("p", { className: "note" }, t("KING•TV per Android {version}, collegata a {server}.", { version: window.KingTv.native.version(), server: location.origin })),
         appButtons);
     }
     parts.push(...await downloadSection(), ...await liveSection(), ...await transcodeSection(), ...await outputSection(), ...await recordingLimits(), ...(await metadataSection()).filter(Boolean), ...await backupSection());
@@ -982,11 +982,11 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
     }
     // The app on this device, next to the server: "Check now" answers
     // for both, as the home screen's banner does.
-    if (window.KING•TV.appUpdate(u)) {
+    if (window.KingTv.appUpdate(u)) {
       const status = el("p", { className: "note" });
       const go = button(t("Aggiorna l'app a {version}", { version: u.latest.replace(/^v/, "") }), () => {
         go.disabled = true;
-        window.KING•TV.updateApp(u, (text, failed) => { status.textContent = text; go.disabled = !failed; });
+        window.KingTv.updateApp(u, (text, failed) => { status.textContent = text; go.disabled = !failed; });
       }, "primary");
       parts.push(el("section", { className: "box" }, el("h3", {}, t("È disponibile l'app per Android {version}", { version: u.latest.replace(/^v/, "") })),
         el("div", { className: "buttons" }, go), status));
@@ -1006,7 +1006,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
       check.textContent = t("Controllo…");
       try {
         const n = await api("POST", "/api/v1/update/check");
-        const app = window.KING•TV.appUpdate(n);
+        const app = window.KingTv.appUpdate(n);
         if (n.error) flash(n.error);
         else if (n.available || app) flash(t("È disponibile la versione {version}", { version: String(n.latest).replace(/^v/, "") }));
         else flash(t("Nessun aggiornamento: hai già l'ultima versione"));
@@ -1190,7 +1190,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
     const parts = [el("h2", {}, t("Assistente integrato"))];
     if (hw.unavailable) return [...parts, el("p", { className: "note bad" }, hw.unavailable)];
     parts.push(el("p", { className: "note" }, hw.backend === "ollama"
-      ? t("Il modello gira nel servizio \"assistant\" accanto a KING•TV.")
+      ? t("Il modello gira nel servizio \"assistant\" accanto a KingTv.")
       : t("Questo server: {ram} di RAM ({free} liberi), {disk} liberi su disco, {gpu}.", {
         ram: gbytes(hw.ram), free: gbytes(hw.ram_free), disk: gbytes(hw.disk_free), gpu: hw.gpu || t("nessuna scheda video") })),
     hw.gpu_note ? el("p", { className: "note" }, hw.gpu_note) : null);
@@ -1405,7 +1405,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
 
   // ---- Backup ----
   async function download(method, path, body, headers = {}) {
-    const res = await fetch(path, { method, body, headers: { ...window.KING•TV.authHeaders(), ...headers } });
+    const res = await fetch(path, { method, body, headers: { ...window.KingTv.authHeaders(), ...headers } });
     if (!res.ok) {
       const data = await res.json().catch(() => null);
       throw new Error(data && data.error ? data.error : t("errore {status}", { status: res.status }));
@@ -1467,7 +1467,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
       if (!file.files[0]) { flash(t("Scegli il file del backup")); return; }
       restoreFrom(async () => {
         const res = await fetch("/api/v1/restore", { method: "POST", body: file.files[0],
-          headers: { ...window.KING•TV.authHeaders(), "X-Backup-Password": rpass.value } });
+          headers: { ...window.KingTv.authHeaders(), "X-Backup-Password": rpass.value } });
         if (!res.ok) { const d = await res.json().catch(() => null); throw new Error(d && d.error ? d.error : t("errore {status}", { status: res.status })); }
       });
     };
@@ -1697,10 +1697,10 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
   }
 
   // ---- Aspetto (this device only, decision 0054; open to every profile):
-  // KING•TV.look applies each change at once, nothing goes to the server. ----
+  // KingTv.look applies each change at once, nothing goes to the server. ----
   const ACCENT_NAMES = { aurora: t("Aurora"), oceano: t("Oceano"), tramonto: t("Tramonto"), lavanda: t("Lavanda"), menta: t("Menta"), rubino: t("Rubino"), grafite: t("Grafite") };
   function lookSection() {
-    const look = window.KING•TV.look;
+    const look = window.KingTv.look;
     const icon = window.KingTvIcons.icon;
     const row = (title, hint, control) => el("div", { className: "look-row" },
       el("div", { className: "look-text" }, el("b", {}, title), el("span", {}, hint)), control);
@@ -1776,7 +1776,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
     // From the list of sections into the open one: its first control.
     if (dir === "ArrowRight" && $("side").contains(current)) {
       const first = all.find((e) => $("content").contains(e));
-      if (first) { window.KING•TV.holdKeyboard(first); first.focus(); first.scrollIntoView({ block: "nearest" }); }
+      if (first) { window.KingTv.holdKeyboard(first); first.focus(); first.scrollIntoView({ block: "nearest" }); }
       return;
     }
     // A switch row is as wide as the box: measured at its switch, it sits
@@ -1823,15 +1823,15 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
     // Out of the section: its own row in the list, not the nearest one.
     if (!best && dir === "ArrowLeft" && inContent) best = document.querySelector(".item.active");
     if (best && best.offsetParent !== null) {
-      window.KING•TV.holdKeyboard(best);
+      window.KingTv.holdKeyboard(best);
       best.focus();
       best.scrollIntoView({ block: "nearest" });
     }
   }
   const typing = (e) => e && (e.tagName === "TEXTAREA" || (e.tagName === "INPUT" && !/checkbox|radio|button|submit|file/.test(e.type)));
   document.addEventListener("keydown", (e) => {
-    const key = window.KING•TV.keyOf(e), active = document.activeElement;
-    if (window.KING•TV.sheetOpen()) return;
+    const key = window.KingTv.keyOf(e), active = document.activeElement;
+    if (window.KingTv.sheetOpen()) return;
     if (key.startsWith("Arrow")) {
       // In a text field Left/Right move the cursor; Up/Down always move on
       // (and do not change a list or a number by mistake).
@@ -1855,14 +1855,14 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
       back();
     }
   });
-  window.KING•TV.bottomNav("more");
-  window.KING•TV.withToken(async () => {
-    const who = await window.KING•TV.me().catch(() => null);
+  window.KingTv.bottomNav("more");
+  window.KingTv.withToken(async () => {
+    const who = await window.KingTv.me().catch(() => null);
     if (!who) return;
     if (!who.admin) {
       $("content").replaceChildren(el("h2", {}, t("Impostazioni")),
         el("p", { className: "note" }, t("Le impostazioni sono riservate ai profili amministratore.")),
-        button(t("Cambia profilo"), () => { store.set("profile", ""); window.KING•TV.showProfiles(); }, "primary"),
+        button(t("Cambia profilo"), () => { store.set("profile", ""); window.KingTv.showProfiles(); }, "primary"),
         ...languageSection(), ...lookSection());
       cards($("content"));
       $("sections").hidden = true;
@@ -1894,7 +1894,7 @@ const fromEntries = (pairs) => pairs.reduce((o, [k, v]) => { o[k] = v; return o;
   placeSide();
 
   window.KingTvNativeBack = () => {
-    if (window.KING•TV.sheetOpen()) window.KING•TV.closeSheet(); else back();
+    if (window.KingTv.sheetOpen()) window.KingTv.closeSheet(); else back();
     return true;
   };
 })();

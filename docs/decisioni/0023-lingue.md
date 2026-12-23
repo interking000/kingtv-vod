@@ -12,7 +12,7 @@ Stato: **Approvata** (30 ottobre 2026: "aggiungiamo la selezione della lingua")
   (italiano se è italiano, altrimenti inglese), poi la scelta fatta in
   Impostazioni → Lingua o nella schermata "Chi guarda?" (anche per i profili
   non amministratori).
-- Il server riceve la lingua (`X-KING-TV-Lang`, altrimenti
+- Il server riceve la lingua (`X-KingTV-Lang`, altrimenti
   `Accept-Language`) e risponde nella stessa lingua: errori e avvisi sono
   formati in italiano e tradotti dal catalogo `messages_<lingua>.go`; un
   test verifica che ogni messaggio abbia la traduzione con gli stessi

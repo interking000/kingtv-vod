@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-// Errors come back in the language asked by X-KING-TV-Lang, Italian
+// Errors come back in the language asked by X-KingTV-Lang, Italian
 // without it.
 func TestErrorLanguage(t *testing.T) {
 	e := setup(t, true)
@@ -17,7 +17,7 @@ func TestErrorLanguage(t *testing.T) {
 		req, _ := http.NewRequest("POST", e.srv.URL+"/api/v1/subscriptions", bytes.NewReader(raw))
 		req.Header.Set("Authorization", "Bearer "+token)
 		if lang != "" {
-			req.Header.Set("X-KING-TV-Lang", lang)
+			req.Header.Set("X-KingTV-Lang", lang)
 		}
 		resp, err := http.DefaultClient.Do(req)
 		if err != nil {
@@ -39,7 +39,7 @@ func TestErrorLanguage(t *testing.T) {
 	// decoder's detail is kept.
 	req, _ := http.NewRequest("POST", e.srv.URL+"/api/v1/subscriptions", bytes.NewReader([]byte("{")))
 	req.Header.Set("Authorization", "Bearer "+token)
-	req.Header.Set("X-KING-TV-Lang", "en")
+	req.Header.Set("X-KingTV-Lang", "en")
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		t.Fatal(err)

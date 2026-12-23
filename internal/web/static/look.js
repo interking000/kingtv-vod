@@ -5,7 +5,7 @@
 // in localStorage as kingtv.look. Loaded
 // first in every page's <head> (the CSP allows no inline script), so the
 // classes are on <html> before ui.css paints; common.js exposes it as
-// KING•TV.look and the settings page changes it. Never sent to the server.
+// KingTv.look and the settings page changes it. Never sent to the server.
 "use strict";
 
 window.KingTvLook = (() => {

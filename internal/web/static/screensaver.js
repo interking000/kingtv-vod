@@ -4,14 +4,14 @@
 // and does nothing else: the page and its focus stay as they were. The
 // TV pages (tv.html, multiview.html) do not load it, and it never starts
 // while a video plays. Settings → Aspetto turns it off or changes the
-// minutes (KING•TV.look: screensaver, screensaverMinutes).
+// minutes (KingTv.look: screensaver, screensaverMinutes).
 // Styles go through the CSSOM: the CSP allows no inline <style>. They are
 // important so no page rule changes them; under html.nofx or reduced
 // motion every transition is "none" (fade() below): an instant swap.
 "use strict";
 
 (() => {
-  const V = window.KING•TV;
+  const V = window.KingTv;
   const SLIDE = 12000; // each backdrop stays this long
   const FADE = 2000; // cross-fade between two backdrops
   let last = Date.now(); // last input
@@ -30,7 +30,7 @@
     return document.hidden || (player && !player.hidden) || [...document.querySelectorAll("video")].some((v) => !v.paused && !v.ended);
   };
 
-  // A dozen films and series with a backdrop. Plain fetch, not KING•TV.api:
+  // A dozen films and series with a backdrop. Plain fetch, not KingTv.api:
   // a screensaver must not open the pairing or the profile panel.
   async function backdrops() {
     if (slides) return slides;
